@@ -27,7 +27,7 @@ type FilterCommandPluginConfig struct {
 	filterCommands map[string]struct{}
 }
 
-// This is a plugin that handles sending the request to the acutual downstream mongo
+// This is a plugin that handles sending the request to the actual downstream mongo
 type FilterCommandPlugin struct {
 	conf FilterCommandPluginConfig
 }

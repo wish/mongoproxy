@@ -34,7 +34,7 @@ func init() {
 type DedupePluginConfig struct {
 }
 
-// This is a plugin that handles sending the request to the acutual downstream mongo
+// This is a plugin that handles sending the request to the actual downstream mongo
 type DedupePlugin struct {
 	conf DedupePluginConfig
 	g    *singleflight.Group

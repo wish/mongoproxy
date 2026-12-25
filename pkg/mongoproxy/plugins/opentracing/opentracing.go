@@ -33,7 +33,7 @@ func init() {
 type OpentracingPluginConfig struct {
 }
 
-// This is a plugin that handles sending the request to the acutual downstream mongo
+// This is a plugin that handles sending the request to the actual downstream mongo
 type OpentracingPlugin struct {
 	conf OpentracingPluginConfig
 

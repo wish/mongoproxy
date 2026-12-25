@@ -81,7 +81,7 @@ const (
 type MessageHeader struct {
 	// MessageLength is the total message size, including this header
 	MessageLength int32
-	// RequestID is the identifier for this miessage
+	// RequestID is the identifier for this message
 	RequestID int32
 	// ResponseTo is the RequestID of the message being responded to. used in DB responses
 	ResponseTo int32

@@ -15,7 +15,7 @@ var (
 	re = regexp.MustCompile(`\.(\$\[*\w*\]*|\d+)`)
 )
 
-// Validate checks datatype aganst CollectionField
+// Validate checks datatype against CollectionField
 // It validates either Insert or Update
 // TODO: remove the .Map()?
 func Validate(ctx context.Context, obj bson.D, fields map[string]CollectionField, denyUnknownFields, isUpdate bool) error {
