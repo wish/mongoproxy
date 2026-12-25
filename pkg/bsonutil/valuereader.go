@@ -330,7 +330,7 @@ func (r *BSONValueReader) ReadString() (string, error) {
 }
 
 func (r *BSONValueReader) ReadSymbol() (symbol string, err error) {
-	return "", fmt.Errorf("ReadSymbolnot implemented")
+	return "", fmt.Errorf("ReadSymbol not implemented")
 }
 
 func (r *BSONValueReader) ReadTimestamp() (t, i uint32, err error) {

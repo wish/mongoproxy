@@ -22,7 +22,7 @@ type InSortPluginConfig struct {
 	InLimit int `bson:"inlimit"`
 }
 
-// This is a plugin that handles sending the request to the acutual downstream mongo
+// This is a plugin that handles sending the request to the actual downstream mongo
 type InSortPlugin struct {
 	conf InSortPluginConfig
 }

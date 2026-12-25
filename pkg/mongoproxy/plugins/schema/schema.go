@@ -58,7 +58,7 @@ type SchemaPluginConfig struct {
 	EnforceSchemaLogOnly bool `bson:"enforceSchemaLogOnly"`
 }
 
-// This is a plugin that handles sending the request to the acutual downstream mongo
+// This is a plugin that handles sending the request to the actual downstream mongo
 type SchemaPlugin struct {
 	conf SchemaPluginConfig
 
@@ -81,7 +81,7 @@ func (p *SchemaPlugin) LoadSchema() (err error) {
 			schemaUpdates.WithLabelValues("false").Add(1)
 		} else {
 			schemaUpdates.WithLabelValues("true").Add(1)
-			logrus.Infof("Schema update succeed")
+			logrus.Infof("Schema update succeeded")
 		}
 	}()
 	b, err := ioutil.ReadFile(p.conf.SchemaPath)
@@ -161,7 +161,7 @@ func (p *SchemaPlugin) Process(ctx context.Context, r *plugins.Request, next plu
 	case *command.Update:
 		schema := p.GetSchema()
 		for _, updateDoc := range cmd.Updates {
-			logrus.Debugf("command Update wiht doc: %v", updateDoc)
+			logrus.Debugf("command Update with doc: %v", updateDoc)
 			if err := schema.ValidateUpdate(ctx, cmd.Database, cmd.Collection, updateDoc.U, bsonutil.GetBoolDefault(updateDoc.Upsert, false)); err != nil {
 				schemaDeny.WithLabelValues(cmd.Database, cmd.Collection, r.CommandName).Inc()
 				logrus.Warningf("ENFORCE SCHEMA ERROR: %s, in db: %s, collection: %s, with cmd: %s",
